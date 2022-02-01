@@ -6,7 +6,7 @@ To build the service JAR or use the Docker container instead, go to the next sec
 
 See the `lemme-know-bot` [Clojars page][clojars] for details on adding this library to projects for Leiningen, Boot, and CLI/deps.edn.
 
-### Require the Library
+## Require the Library
 
 In the REPL
 
