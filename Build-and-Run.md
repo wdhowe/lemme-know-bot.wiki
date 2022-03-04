@@ -33,6 +33,48 @@ docker run \
 wdhowe/lemme-know-bot
 ```
 
+### Sample Service Files
+
+Systemd service file example (/etc/systemd/system/lemme-know-bot.service)
+
+```bash
+[Unit]
+Description=Lemme Know Bot
+Requires=docker.service
+After=docker.service
+ 
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/root/scripts/lemme-know-bot-start.sh
+ExecStop=/root/scripts/lemme-know-bot-stop.sh
+ 
+[Install]
+WantedBy=multi-user.target
+```
+
+Start script
+
+```bash
+#!/bin/bash
+
+docker start $(docker ps -a | grep lemme-know-bot | cut -d" " -f 1)
+```
+
+Stop script
+
+```bash
+#!/bin/bash
+
+docker stop $(docker ps | grep lemme-know-bot | cut -d" " -f 1)
+```
+
+Follow the logs
+
+```bash
+docker logs --follow $(docker ps | grep lemme | cut -d" " -f 1)
+```
+
 ## Pre-Reqs - Java Jar
 
 Pre-reqs for building the Java Jar.
